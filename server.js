@@ -3095,6 +3095,9 @@ app.get("/", (_req, res) => {
 app.get("/:page", (req, res, next) => {
   const page = req.params.page;
   if (PUBLIC_HTML_PAGES.has(page)) {
+    if (page === "admin-login.html") {
+      res.setHeader("Cache-Control", "no-store");
+    }
     return res.sendFile(path.join(__dirname, page));
   }
   return next();

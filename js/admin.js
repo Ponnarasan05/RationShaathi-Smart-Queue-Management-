@@ -89,7 +89,7 @@
     const data = await res.json().catch(() => ({}));
     if (res.status === 401) {
       showToast("Admin session expired. Please sign in again.", "error");
-      setTimeout(() => (window.location.href = "admin-login.html"), 500);
+      setTimeout(() => window.location.replace("admin-login.html"), 500);
       throw new Error("Unauthorized");
     }
     if (!res.ok) {
@@ -562,10 +562,16 @@
     loadReports();
   }
 
+  window.addEventListener("pageshow", event => {
+    if (event.persisted) {
+      window.location.reload();
+    }
+  });
+
   document.addEventListener("DOMContentLoaded", async () => {
     currentAdmin = await window.RationStore.verifyAdminSession(true);
     if (!currentAdmin) {
-      window.location.href = "admin-login.html";
+      window.location.replace("admin-login.html");
       return;
     }
 

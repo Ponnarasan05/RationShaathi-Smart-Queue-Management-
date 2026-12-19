@@ -233,6 +233,10 @@
         const data = await res.json().catch(() => ({}));
         if (data && data.setupRequired && adminSetupSection) {
           adminSetupSection.classList.remove("hidden");
+          adminLoginForm.classList.add("hidden");
+        } else if (adminSetupSection) {
+          adminSetupSection.classList.add("hidden");
+          adminLoginForm.classList.remove("hidden");
         }
       } catch (err) {
         // Ignore silently; login form remains usable
