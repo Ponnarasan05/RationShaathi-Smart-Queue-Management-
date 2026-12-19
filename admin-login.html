@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Login – RationShaathi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2L3 7v10l9 5 9-5V7l-9-5z"/><path d="M12 22V12"/><path d="M12 12l9-5"/><path d="M12 12L3 7"/></svg>
+        </span>
+        <span>RationShaathi<span class="brand-sub">SMART PDS QUEUE</span></span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="queue.html" class="nav-link">Live Queue</a>
+        <a href="stock.html" class="nav-link">Stock</a>
+        <a href="token.html" class="nav-link">Get Token</a>
+        <a href="customer-dashboard.html" class="nav-link">Dashboard</a>
+        <a href="admin-login.html" class="nav-link">Admin</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="login.html" class="btn btn-outline btn-sm">Customer Login</a>
+      </div>
+      <button type="button" class="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="nav-mobile">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="queue.html" class="nav-link">Live Queue</a>
+      <a href="stock.html" class="nav-link">Ration Stock</a>
+      <a href="token.html" class="nav-link">Generate Token</a>
+      <a href="customer-dashboard.html" class="nav-link">Customer Dashboard</a>
+      <a href="admin-login.html" class="nav-link">Admin Portal</a>
+    </div>
+  </header>
+
+  <main class="auth-section">
+    <div class="container">
+      <div class="auth-shell admin-shell">
+        <aside class="auth-aside" style="background:linear-gradient(155deg,#052e16 0%,#0f4425 55%,#14532d 100%);">
+          <div>
+            <span class="live-pill mb-2" style="margin-bottom:1rem;">FPS Officer Portal</span>
+            <h2>Fair Price Shop Admin Console</h2>
+            <p>Authorized shop administrators can manage the live token queue, call next customers, and update daily ration inventory in real time.</p>
+            <div class="auth-benefits">
+              <div class="auth-benefit">
+                <span class="auth-benefit-icon">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                </span>
+                <span>Role-separated admin interface</span>
+              </div>
+              <div class="auth-benefit">
+                <span class="auth-benefit-icon">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                </span>
+                <span>One-click Call Next, Complete &amp; Skip</span>
+              </div>
+              <div class="auth-benefit">
+                <span class="auth-benefit-icon">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+                </span>
+                <span>Live stock quantity &amp; status updates</span>
+              </div>
+            </div>
+          </div>
+          <div class="text-xs" style="color:rgba(255,255,255,0.72);">
+            Shop ID: <strong style="color:#fff;">FPS-204</strong> • Green Valley Ward 12
+          </div>
+        </aside>
+
+        <div class="auth-form-pane">
+          <div class="badge badge-green mb-1">Authorized Personnel Only</div>
+          <h1>Admin Sign In</h1>
+          <p class="text-sm text-muted mt-1">Sign in to manage queue tokens and ration stock levels.</p>
+
+          <div class="alert alert-amber hidden mb-2" id="adminSetupSection" style="padding:1rem;border-radius:var(--radius-md);">
+            <div class="font-bold mb-1">First-Time Officer Setup Required</div>
+            <p class="text-xs mb-2">No administrator account exists yet. Create the first secured officer account below. This form automatically locks permanently after setup.</p>
+            <form id="adminSetupForm" novalidate>
+              <div class="form-grid mb-2">
+                <div class="form-group">
+                  <label class="form-label" for="setupAdminId">Officer ID<span class="req">*</span></label>
+                  <input type="text" id="setupAdminId" class="form-control font-mono" placeholder="e.g. FPS-204" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="setupAdminName">Full Name<span class="req">*</span></label>
+                  <input type="text" id="setupAdminName" class="form-control" placeholder="Officer Name" required />
+                </div>
+              </div>
+              <div class="form-group mb-2">
+                <label class="form-label" for="setupAdminShop">Assigned Shop<span class="req">*</span></label>
+                <select id="setupAdminShop" class="form-control"></select>
+              </div>
+              <div class="form-grid mb-2">
+                <div class="form-group">
+                  <label class="form-label" for="setupAdminPassword">Password (min 8)<span class="req">*</span></label>
+                  <input type="password" id="setupAdminPassword" class="form-control" placeholder="Create strong password" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="setupAdminConfirm">Confirm Password<span class="req">*</span></label>
+                  <input type="password" id="setupAdminConfirm" class="form-control" placeholder="Repeat password" required />
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary btn-sm btn-block">Create Initial Admin Account</button>
+            </form>
+          </div>
+
+          <div class="alert alert-red hidden mb-2" id="adminLoginAlert" role="alert"></div>
+
+          <form id="adminLoginForm" novalidate>
+            <div class="form-group mb-2">
+              <label class="form-label" for="adminId">Admin / Shop ID<span class="req">*</span></label>
+              <input type="text" id="adminId" class="form-control font-mono" placeholder="Enter Admin ID" required />
+              <span class="form-error"></span>
+            </div>
+
+            <div class="form-group mb-3">
+              <label class="form-label" for="adminPassword">Password<span class="req">*</span></label>
+              <input type="password" id="adminPassword" class="form-control" placeholder="Enter admin password" required />
+              <span class="form-error"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-lg btn-block">Sign In to Admin Dashboard</button>
+          </form>
+
+          <p class="text-sm text-muted mt-3" style="text-align:center;">
+            Not an admin? <a href="login.html" class="font-semibold">Return to Customer Login</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top:none;">
+        <span>© 2026 RationShaathi – Smart Ration Queue Management System</span>
+        <span>Protected by server-side scrypt authentication &amp; PostgreSQL sessions.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

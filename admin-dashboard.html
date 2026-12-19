@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard – RationShaathi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+</head>
+<body class="has-sidebar">
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2L3 7v10l9 5 9-5V7l-9-5z"/><path d="M12 22V12"/><path d="M12 12l9-5"/><path d="M12 12L3 7"/></svg>
+        </span>
+        <span>RationShaathi<span class="brand-sub">ADMIN CONTROL PANEL</span></span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="index.html" class="nav-link"><svg class="nav-link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5.5v-6.5h-5V21H4a1 1 0 0 1-1-1z"/></svg>Home</a>
+        <a href="queue.html" class="nav-link"><svg class="nav-link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>Live Queue</a>
+        <a href="stock.html" class="nav-link"><svg class="nav-link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>Stock</a>
+        <a href="customer-dashboard.html" class="nav-link"><svg class="nav-link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>Customer View</a>
+        <a href="admin-dashboard.html" class="nav-link"><svg class="nav-link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Admin Panel</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="queue.html" class="btn btn-secondary btn-sm">Public Board</a>
+        <a href="admin-login.html" class="btn btn-outline btn-sm">Switch Login</a>
+      </div>
+      <button type="button" class="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="nav-mobile">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="queue.html" class="nav-link">Live Queue</a>
+      <a href="stock.html" class="nav-link">Ration Stock</a>
+      <a href="customer-dashboard.html" class="nav-link">Customer View</a>
+      <a href="admin-dashboard.html" class="nav-link">Admin Panel</a>
+      <div class="nav-mobile-actions">
+        <a href="admin-login.html" class="btn btn-outline btn-sm" style="flex:1;">Admin Login</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="page-banner">
+    <div class="container page-banner-inner">
+      <div>
+        <div class="breadcrumb"><a href="index.html">Home</a> <span>/</span> <span>Admin Dashboard</span></div>
+        <h1>Fair Price Shop Admin Dashboard</h1>
+        <p id="admBannerMeta">Loading shop &amp; officer details...</p>
+      </div>
+      <div class="flex gap-sm flex-wrap" style="align-items:center;">
+        <select id="admShopSelect" class="form-control" style="width:auto;min-width:210px;min-height:36px;background:#fff;font-size:0.84rem;" aria-label="Select Fair Price Shop"></select>
+        <input type="date" id="admDateSelect" class="form-control" style="width:auto;min-height:36px;background:#fff;font-size:0.84rem;" aria-label="Select Date" />
+        <button type="button" class="btn btn-white btn-sm" id="openWalkInBtn" style="min-height:36px;">+ Assisted Token</button>
+      </div>
+    </div>
+  </section>
+
+  <main class="section-sm">
+    <div class="container">
+      <!-- KPI Cards -->
+      <div class="grid grid-4 mb-2">
+        <div class="stat-card blue">
+          <div class="stat-top">
+            <span class="stat-label">Total Customers</span>
+            <span class="stat-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </span>
+          </div>
+          <div class="stat-value" id="admTotalCustomers">0</div>
+          <div class="stat-foot">Registered Ration Cards</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-top">
+            <span class="stat-label">Today's Bookings</span>
+            <span class="stat-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><line x1="7" y1="10" x2="17" y2="10"/><line x1="7" y1="14" x2="12" y2="14"/></svg>
+            </span>
+          </div>
+          <div class="stat-value" id="admTodaysTokens">0</div>
+          <div class="stat-foot" id="admSlotsFoot">Slots: 0 / 0 booked</div>
+        </div>
+
+        <div class="stat-card amber">
+          <div class="stat-top">
+            <span class="stat-label">Serving / Waiting</span>
+            <span class="stat-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
+            </span>
+          </div>
+          <div class="stat-value" id="admPendingTokens">0</div>
+          <div class="stat-foot" id="admServingFoot">0 serving • 0 waiting</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-top">
+            <span class="stat-label">Completed / Missed</span>
+            <span class="stat-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            </span>
+          </div>
+          <div class="stat-value" id="admCompletedTokens">0</div>
+          <div class="stat-foot" id="admMissedFoot">0 missed • 0 low stock</div>
+        </div>
+      </div>
+
+      <!-- Alert banner when queue paused or low stock -->
+      <div class="alert alert-amber hidden mb-2" id="admQueuePausedBanner">
+        <strong>Queue Paused:</strong> Citizens have been notified. Click <strong>Resume Queue</strong> to continue calling tokens.
+      </div>
+
+      <!-- Workspace Tabs -->
+      <div class="tabs" role="tablist">
+        <button type="button" class="tab-btn active" data-tab="tabQueue" role="tab">Manage Queue</button>
+        <button type="button" class="tab-btn" data-tab="tabSlots" role="tab">Manage Slots</button>
+        <button type="button" class="tab-btn" data-tab="tabStock" role="tab">Inventory &amp; Stock</button>
+        <button type="button" class="tab-btn" data-tab="tabCustomers" role="tab">Customers</button>
+        <button type="button" class="tab-btn" data-tab="tabReports" role="tab">History &amp; Reports</button>
+      </div>
+
+      <!-- TAB 1: Manage Queue -->
+      <section class="tab-panel active" id="tabQueue">
+        <div class="control-strip">
+          <div>
+            <div class="text-xs font-semibold text-green" style="text-transform:uppercase;letter-spacing:0.05em;">Currently Serving</div>
+            <div class="flex" style="align-items:baseline;gap:0.75rem;flex-wrap:wrap;margin-top:0.15rem;">
+              <span class="font-mono font-bold" style="font-size:1.6rem;color:var(--green-950);" id="admNowServing">—</span>
+              <span class="text-sm text-muted" id="admNowServingSub">No active token</span>
+            </div>
+          </div>
+          <div class="flex gap-sm flex-wrap">
+            <button type="button" class="btn btn-primary" id="callNextBtn">Call Next Token →</button>
+            <button type="button" class="btn btn-outline" id="togglePauseBtn">Pause Queue</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="graceSettingsBtn">Grace &amp; Delay Settings</button>
+            <a href="queue.html" class="btn btn-outline btn-sm">Public Display</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="toolbar">
+            <h2 class="card-title">Token Queue Management</h2>
+            <div class="filter-pills">
+              <button type="button" class="pill-btn active" data-adm-qfilter="ALL">All</button>
+              <button type="button" class="pill-btn" data-adm-qfilter="SERVING">Serving</button>
+              <button type="button" class="pill-btn" data-adm-qfilter="WAITING_ALL">Waiting</button>
+              <button type="button" class="pill-btn" data-adm-qfilter="COMPLETED">Completed</button>
+              <button type="button" class="pill-btn" data-adm-qfilter="MISSED">Missed</button>
+              <button type="button" class="pill-btn" data-adm-qfilter="CANCELLED">Cancelled</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Token</th>
+                  <th>Citizen &amp; Card</th>
+                  <th>Slot &amp; Pos</th>
+                  <th>Counter</th>
+                  <th>Requested Items</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="admQueueBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: Manage Slots -->
+      <section class="tab-panel" id="tabSlots">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Time Slot &amp; Capacity Management</h2>
+              <p class="text-sm text-muted">Configure slot limits for the selected shop and date.</p>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" id="openAddSlotBtn">+ Add Time Slot</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Time Window</th>
+                  <th>Booked / Capacity</th>
+                  <th>Remaining</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="admSlotsBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: Manage Stock -->
+      <section class="tab-panel" id="tabStock">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Ration Inventory Management</h2>
+              <p class="text-sm text-muted">Live PostgreSQL stock levels. Negative inventory is strictly prevented.</p>
+            </div>
+            <div class="flex gap-sm flex-wrap">
+              <button type="button" class="btn btn-primary btn-sm" id="openAddProductBtn">+ Add Product</button>
+              <a href="stock.html" class="btn btn-outline btn-sm">Preview Public Stock</a>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Product</th>
+                  <th>Available / Capacity</th>
+                  <th>Price / Quota</th>
+                  <th>Status</th>
+                  <th>Quick Update</th>
+                </tr>
+              </thead>
+              <tbody id="admStockBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: Registered Customers -->
+      <section class="tab-panel" id="tabCustomers">
+        <div class="card">
+          <div class="toolbar">
+            <div>
+              <h2 class="card-title">Registered Citizens Directory</h2>
+              <p class="text-sm text-muted">Search registered customers from PostgreSQL.</p>
+            </div>
+            <div class="flex gap-sm">
+              <input type="text" id="admCustomerSearch" class="form-control" placeholder="Search name, card, or phone..." style="min-width:240px;" />
+              <button type="button" class="btn btn-secondary btn-sm" id="admCustomerSearchBtn">Search</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Name</th>
+                  <th>Ration Card</th>
+                  <th>Category</th>
+                  <th>Mobile</th>
+                  <th>Members</th>
+                  <th>Shop</th>
+                </tr>
+              </thead>
+              <tbody id="admCustomersBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 5: Distribution History & Daily Reports -->
+      <section class="tab-panel" id="tabReports">
+        <div class="grid grid-2 mb-3">
+          <div class="card card-body">
+            <h2 class="card-title mb-2">Daily Shop Summary Report</h2>
+            <div id="admDailyReportSummary" class="text-sm text-muted">Loading report...</div>
+          </div>
+          <div class="card card-body">
+            <h2 class="card-title mb-2">Low / Out-of-Stock Alerts</h2>
+            <div id="admLowStockAlerts" class="text-sm text-muted">Loading alerts...</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Distribution Transaction History</h2>
+              <p class="text-sm text-muted">Verified ration distributions deducted atomically from stock.</p>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Date &amp; Time</th>
+                  <th>Token</th>
+                  <th>Citizen &amp; Card</th>
+                  <th>Product</th>
+                  <th>Qty</th>
+                  <th>Amount</th>
+                  <th>Officer</th>
+                </tr>
+              </thead>
+              <tbody id="admTransactionsBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Modal: Add Assisted / Walk-In Token -->
+  <div class="modal-backdrop" id="walkInModal" role="dialog" aria-modal="true" aria-labelledby="walkInTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="card-title" id="walkInTitle">Issue Assisted / Walk-In Token</h3>
+        <button type="button" class="btn btn-outline btn-icon btn-sm" data-close-modal="walkInModal" aria-label="Close">✕</button>
+      </div>
+      <form id="walkInForm">
+        <div class="modal-body">
+          <p class="text-xs text-muted mb-2">Use this form for customers without smartphones. A printable receipt slip is generated immediately.</p>
+          <div class="form-group mb-2">
+            <label class="form-label" for="walkName">Customer Full Name<span class="req">*</span></label>
+            <input type="text" id="walkName" class="form-control" placeholder="e.g. Gopal Mishra" required />
+          </div>
+          <div class="form-grid mb-2">
+            <div class="form-group">
+              <label class="form-label" for="walkCard">Ration Card Number<span class="req">*</span></label>
+              <input type="text" id="walkCard" class="form-control font-mono" placeholder="MH-204-7799" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="walkCardType">Card Category</label>
+              <select id="walkCardType" class="form-control">
+                <option value="BPL">BPL</option>
+                <option value="AAY">AAY</option>
+                <option value="PHH">PHH</option>
+                <option value="APL">APL</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-grid mb-2">
+            <div class="form-group">
+              <label class="form-label" for="walkPhone">Mobile (Optional)</label>
+              <input type="tel" id="walkPhone" class="form-control" placeholder="10-digit number" maxlength="10" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="walkSlotSelect">Time Slot<span class="req">*</span></label>
+              <select id="walkSlotSelect" class="form-control" required></select>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline btn-sm" data-close-modal="walkInModal">Cancel</button>
+          <button type="submit" class="btn btn-primary btn-sm">Issue Token &amp; Receipt</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Printable Receipt -->
+  <div class="modal-backdrop" id="receiptModal" role="dialog" aria-modal="true" aria-labelledby="receiptTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="card-title" id="receiptTitle">Token Receipt Slip</h3>
+        <button type="button" class="btn btn-outline btn-icon btn-sm" data-close-modal="receiptModal" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body" id="receiptContent"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline btn-sm" data-close-modal="receiptModal">Close</button>
+        <button type="button" class="btn btn-primary btn-sm" id="printReceiptBtn">Print Receipt</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Edit Stock Item -->
+  <div class="modal-backdrop" id="editStockModal" role="dialog" aria-modal="true" aria-labelledby="editStockTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="card-title" id="editStockTitle">Update Stock Level</h3>
+        <button type="button" class="btn btn-outline btn-icon btn-sm" data-close-modal="editStockModal" aria-label="Close">✕</button>
+      </div>
+      <form id="editStockForm">
+        <div class="modal-body">
+          <p class="font-bold mb-2" style="font-size:1.05rem;" id="editStockName">Product Name</p>
+          <div class="form-grid mb-2">
+            <div class="form-group">
+              <label class="form-label" for="editStockAvailable">Available Qty (<span id="editStockUnit">kg</span>)</label>
+              <input type="number" id="editStockAvailable" class="form-control" min="0" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="editStockCapacity">Max Capacity</label>
+              <input type="number" id="editStockCapacity" class="form-control" min="1" required />
+            </div>
+          </div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label" for="editStockLow">Low Stock Threshold</label>
+              <input type="number" id="editStockLow" class="form-control" min="0" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="editStockPrice">Price per Unit (₹)</label>
+              <input type="number" id="editStockPrice" class="form-control" min="0" step="0.5" required />
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline btn-sm" data-close-modal="editStockModal">Cancel</button>
+          <button type="submit" class="btn btn-primary btn-sm">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Add Inventory Product -->
+  <div class="modal-backdrop" id="addProductModal" role="dialog" aria-modal="true" aria-labelledby="addProductTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="card-title" id="addProductTitle">Add New Ration Product</h3>
+        <button type="button" class="btn btn-outline btn-icon btn-sm" data-close-modal="addProductModal" aria-label="Close">✕</button>
+      </div>
+      <form id="addProductForm">
+        <div class="modal-body">
+          <div class="form-group mb-2">
+            <label class="form-label" for="newProdName">Product Name<span class="req">*</span></label>
+            <input type="text" id="newProdName" class="form-control" placeholder="e.g. Fortified Millet Flour" required />
+          </div>
+          <div class="form-grid mb-2">
+            <div class="form-group">
+              <label class="form-label" for="newProdCategory">Category</label>
+              <select id="newProdCategory" class="form-control">
+                <option value="Grains">Grains</option>
+                <option value="Pulses">Pulses</option>
+                <option value="Essentials">Essentials</option>
+                <option value="Cooking Oil">Cooking Oil</option>
+                <option value="Fuel">Fuel</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="newProdUnit">Unit</label>
+              <select id="newProdUnit" class="form-control">
+                <option value="kg">kg</option>
+                <option value="L">L</option>
+                <option value="pkt">pkt</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-grid mb-2">
+            <div class="form-group">
+              <label class="form-label" for="newProdAvailable">Initial Stock</label>
+              <input type="number" id="newProdAvailable" class="form-control" min="0" value="100" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="newProdCapacity">Max Capacity</label>
+              <input type="number" id="newProdCapacity" class="form-control" min="1" value="150" required />
+            </div>
+          </div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label" for="newProdPrice">Price (₹/unit)</label>
+              <input type="number" id="newProdPrice" class="form-control" min="0" step="0.5" value="10" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="newProdQuota">Family Quota</label>
+              <input type="number" id="newProdQuota" class="form-control" min="1" value="2" required />
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline btn-sm" data-close-modal="addProductModal">Cancel</button>
+          <button type="submit" class="btn btn-primary btn-sm">Add Product</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Record Ration Distribution -->
+  <div class="modal-backdrop" id="distributeModal" role="dialog" aria-modal="true" aria-labelledby="distributeTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="card-title" id="distributeTitle">Record Ration Distribution</h3>
+        <button type="button" class="btn btn-outline btn-icon btn-sm" data-close-modal="distributeModal" aria-label="Close">✕</button>
+      </div>
+      <form id="distributeForm">
+        <div class="modal-body">
+          <p class="text-sm mb-2" id="distributeTokenMeta"></p>
+          <div id="distributeItemsContainer" style="max-height:280px;overflow-y:auto;"></div>
+          <div class="form-group mt-2">
+            <label class="form-label" for="distributeNotes">Officer Notes (Optional)</label>
+            <input type="text" id="distributeNotes" class="form-control" placeholder="e.g. Verified physical ration card" />
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline btn-sm" data-close-modal="distributeModal">Cancel</button>
+          <button type="submit" class="btn btn-primary btn-sm">Confirm &amp; Deduct Stock</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Reschedule Token -->
+  <div class="modal-backdrop" id="rescheduleModal" role="dialog" aria-modal="true" aria-labelledby="rescheduleTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="card-title" id="rescheduleTitle">Reschedule Token</h3>
+        <button type="button" class="btn btn-outline btn-icon btn-sm" data-close-modal="rescheduleModal" aria-label="Close">✕</button>
+      </div>
+      <form id="rescheduleForm">
+        <div class="modal-body">
+          <p class="text-sm mb-2" id="rescheduleTokenMeta"></p>
+          <div class="form-group mb-2">
+            <label class="form-label" for="rescheduleDate">New Date</label>
+            <input type="date" id="rescheduleDate" class="form-control" required />
+          </div>
+          <div class="form-group mb-2">
+            <label class="form-label" for="rescheduleSlot">New Available Slot</label>
+            <select id="rescheduleSlot" class="form-control" required></select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="rescheduleReason">Reason (Optional)</label>
+            <input type="text" id="rescheduleReason" class="form-control" placeholder="e.g. Customer missed morning turn" />
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline btn-sm" data-close-modal="rescheduleModal">Cancel</button>
+          <button type="submit" class="btn btn-primary btn-sm">Confirm Reschedule</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Add Slot -->
+  <div class="modal-backdrop" id="addSlotModal" role="dialog" aria-modal="true" aria-labelledby="addSlotTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="card-title" id="addSlotTitle">Add New Time Slot</h3>
+        <button type="button" class="btn btn-outline btn-icon btn-sm" data-close-modal="addSlotModal" aria-label="Close">✕</button>
+      </div>
+      <form id="addSlotForm">
+        <div class="modal-body">
+          <div class="form-grid mb-2">
+            <div class="form-group">
+              <label class="form-label" for="newSlotStart">Start Time</label>
+              <input type="time" id="newSlotStart" class="form-control" value="12:00" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="newSlotEnd">End Time</label>
+              <input type="time" id="newSlotEnd" class="form-control" value="13:30" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="newSlotCapacity">Max Token Capacity</label>
+            <input type="number" id="newSlotCapacity" class="form-control" min="1" max="200" value="15" required />
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline btn-sm" data-close-modal="addSlotModal">Cancel</button>
+          <button type="submit" class="btn btn-primary btn-sm">Create Slot</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Queue Grace & Delay Settings -->
+  <div class="modal-backdrop" id="queueSettingsModal" role="dialog" aria-modal="true" aria-labelledby="queueSettingsTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="card-title" id="queueSettingsTitle">Queue Grace Period &amp; Delay Notice</h3>
+        <button type="button" class="btn btn-outline btn-icon btn-sm" data-close-modal="queueSettingsModal" aria-label="Close">✕</button>
+      </div>
+      <form id="queueSettingsForm">
+        <div class="modal-body">
+          <div class="form-grid mb-2">
+            <div class="form-group">
+              <label class="form-label" for="qsGraceMins">Grace Period (mins)</label>
+              <input type="number" id="qsGraceMins" class="form-control" min="5" max="60" value="15" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="qsAvgMins">Avg Service Time (mins)</label>
+              <input type="number" id="qsAvgMins" class="form-control" min="2" max="30" value="6" required />
+            </div>
+          </div>
+          <div class="form-group mb-2">
+            <label class="form-label" for="qsCounters">Active Counters</label>
+            <input type="number" id="qsCounters" class="form-control" min="1" max="10" value="2" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="qsDelayMsg">Send Delay Alert to Waiting Citizens (Optional)</label>
+            <input type="text" id="qsDelayMsg" class="form-control" placeholder="e.g. Stock truck arriving, 15 min delay" />
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline btn-sm" data-close-modal="queueSettingsModal">Cancel</button>
+          <button type="submit" class="btn btn-primary btn-sm">Save Settings</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top:none;">
+        <span>© 2026 RationShaathi – Admin Control Panel</span>
+        <span>Backed by PostgreSQL transactions &amp; protected admin sessions.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

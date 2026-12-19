@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Customer Login – RationShaathi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2L3 7v10l9 5 9-5V7l-9-5z"/><path d="M12 22V12"/><path d="M12 12l9-5"/><path d="M12 12L3 7"/></svg>
+        </span>
+        <span>RationShaathi<span class="brand-sub">SMART PDS QUEUE</span></span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="queue.html" class="nav-link">Live Queue</a>
+        <a href="stock.html" class="nav-link">Stock</a>
+        <a href="token.html" class="nav-link">Get Token</a>
+        <a href="customer-dashboard.html" class="nav-link">Dashboard</a>
+        <a href="admin-login.html" class="nav-link">Admin</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="login.html" class="btn btn-outline btn-sm">Login</a>
+        <a href="register.html" class="btn btn-primary btn-sm">Register</a>
+      </div>
+      <button type="button" class="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="nav-mobile">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="queue.html" class="nav-link">Live Queue</a>
+      <a href="stock.html" class="nav-link">Ration Stock</a>
+      <a href="token.html" class="nav-link">Generate Token</a>
+      <a href="customer-dashboard.html" class="nav-link">Customer Dashboard</a>
+      <a href="admin-login.html" class="nav-link">Admin Portal</a>
+      <div class="nav-mobile-actions">
+        <a href="login.html" class="btn btn-outline btn-sm" style="flex:1;">Login</a>
+        <a href="register.html" class="btn btn-primary btn-sm" style="flex:1;">Register</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="auth-section">
+    <div class="container">
+      <div class="auth-shell">
+        <aside class="auth-aside">
+          <div>
+            <span class="live-pill mb-2" style="margin-bottom:1rem;">Citizen Sign In</span>
+            <h2>Welcome Back to RationShaathi</h2>
+            <p>Access your active token, check your real-time queue position, and view available monthly ration quota at FPS-204.</p>
+            <div class="auth-benefits">
+              <div class="auth-benefit">
+                <span class="auth-benefit-icon">🎫</span>
+                <span>View &amp; print your digital queue token</span>
+              </div>
+              <div class="auth-benefit">
+                <span class="auth-benefit-icon">⏱️</span>
+                <span>Track estimated waiting time live</span>
+              </div>
+              <div class="auth-benefit">
+                <span class="auth-benefit-icon">📦</span>
+                <span>Verify product stock before visiting</span>
+              </div>
+            </div>
+          </div>
+          <div class="text-xs" style="color:rgba(255,255,255,0.72);">
+            Shop Officer? <a href="admin-login.html" style="color:#86efac;font-weight:700;text-decoration:underline;">Go to Admin Login →</a>
+          </div>
+        </aside>
+
+        <div class="auth-form-pane">
+          <h1>Customer Login</h1>
+          <p class="text-sm text-muted mt-1 mb-3">Sign in with your Ration Card number or registered mobile number.</p>
+
+          <div class="alert alert-red hidden mb-2" id="loginAlert" role="alert"></div>
+
+          <form id="loginForm" novalidate>
+            <div class="form-group mb-2">
+              <label class="form-label" for="loginId">Ration Card Number or Mobile<span class="req">*</span></label>
+              <input type="text" id="loginId" class="form-control" placeholder="e.g. MH-204-8821 or 9876543210" required />
+              <span class="form-error"></span>
+            </div>
+
+            <div class="form-group mb-2">
+              <label class="form-label" for="loginPassword">Password<span class="req">*</span></label>
+              <input type="password" id="loginPassword" class="form-control" placeholder="Enter your password" required />
+              <span class="form-error"></span>
+            </div>
+
+            <div class="flex-between mb-3 text-sm">
+              <label class="flex" style="align-items:center;gap:0.45rem;cursor:pointer;">
+                <input type="checkbox" checked style="accent-color:var(--green-700);" />
+                <span class="text-muted">Keep me signed in</span>
+              </label>
+              <a href="register.html" class="font-semibold">Create Account →</a>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-lg btn-block">Login to Dashboard</button>
+          </form>
+
+          <p class="text-sm text-muted mt-3" style="text-align:center;">
+            New citizen? <a href="register.html" class="font-semibold">Register your Ration Card</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top:none;">
+        <span>© 2026 RationShaathi – Smart Ration Queue Management System</span>
+        <span>Secured by PostgreSQL &amp; HttpOnly Sessions</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

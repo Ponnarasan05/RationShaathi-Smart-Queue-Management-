@@ -1,0 +1,27 @@
+{
+  "name": "rationshaathi",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "RationShaathi – Smart Ration Queue Management System",
+  "scripts": {
+    "dev": "tsx server.js",
+    "build": "node --check server.js",
+    "start": "tsx server.js",
+    "lint": "node --check server.js && node --check js/app.js && node --check js/data.js && node --check js/auth.js && node --check js/queue.js && node --check js/stock.js && node --check js/customer.js && node --check js/admin.js"
+  },
+  "dependencies": {
+    "@types/pg": "^8.23.1",
+    "cors": "^2.8.5",
+    "dotenv": "^18.0.10",
+    "drizzle-kit": "^0.31.11",
+    "drizzle-orm": "^0.45.4",
+    "express": "^4.21.2",
+    "firebase": "^13.5.1",
+    "firebase-admin": "^14.7.0",
+    "pg": "^8.23.1"
+  },
+  "devDependencies": {
+    "tsx": "^4.23.16"
+  }
+}

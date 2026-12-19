@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RationShaathi – Smart Ration Queue Management System</title>
+  <meta name="description" content="Skip long queues at Fair Price Shops. Generate digital tokens, track live queues, and check ration stock availability with RationShaathi." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+</head>
+<body>
+  <!-- Header / Navigation -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L3 7v10l9 5 9-5V7l-9-5z"/>
+            <path d="M12 22V12"/>
+            <path d="M12 12l9-5"/>
+            <path d="M12 12L3 7"/>
+          </svg>
+        </span>
+        <span>
+          RationShaathi
+          <span class="brand-sub">SMART PDS QUEUE</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="queue.html" class="nav-link">Live Queue</a>
+        <a href="stock.html" class="nav-link">Stock</a>
+        <a href="token.html" class="nav-link">Get Token</a>
+        <a href="customer-dashboard.html" class="nav-link">Dashboard</a>
+        <a href="admin-login.html" class="nav-link">Admin</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="login.html" class="btn btn-outline btn-sm">Login</a>
+        <a href="register.html" class="btn btn-primary btn-sm">Register</a>
+      </div>
+
+      <button type="button" class="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+
+    <div class="nav-mobile">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="queue.html" class="nav-link">Live Queue</a>
+      <a href="stock.html" class="nav-link">Ration Stock</a>
+      <a href="token.html" class="nav-link">Generate Token</a>
+      <a href="customer-dashboard.html" class="nav-link">Customer Dashboard</a>
+      <a href="admin-login.html" class="nav-link">Admin Portal</a>
+      <div class="nav-mobile-actions">
+        <a href="login.html" class="btn btn-outline btn-sm" style="flex:1;">Login</a>
+        <a href="register.html" class="btn btn-primary btn-sm" style="flex:1;">Register</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">
+            <span class="dot"></span>
+            Digital Fair Price Shop • FPS-204 Live
+          </div>
+          <h1 class="hero-title">
+            Skip the Line.<br />
+            Collect Ration <span>Smarter &amp; Faster.</span>
+          </h1>
+          <p class="hero-desc">
+            RationShaathi brings real-time token booking, transparent live queue tracking, and instant stock availability to your neighborhood Fair Price Shop—saving hours of waiting every month.
+          </p>
+          <div class="hero-cta">
+            <a href="token.html" class="btn btn-primary btn-lg">
+              Generate Token
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+            <a href="queue.html" class="btn btn-outline btn-lg">Track Live Queue</a>
+            <a href="stock.html" class="btn btn-secondary btn-lg">Check Stock</a>
+          </div>
+
+          <div class="hero-stats">
+            <div>
+              <div class="hero-stat-num" id="homeStatCompleted">3</div>
+              <div class="hero-stat-label">Served Today</div>
+            </div>
+            <div>
+              <div class="hero-stat-num" id="homeStatWaiting">6</div>
+              <div class="hero-stat-label">In Waiting Queue</div>
+            </div>
+            <div>
+              <div class="hero-stat-num" id="homeStatItems">7/8</div>
+              <div class="hero-stat-label">Products In Stock</div>
+            </div>
+            <div>
+              <div class="hero-stat-num">~6 min</div>
+              <div class="hero-stat-label">Avg. Service Time</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Queue Snapshot Widget -->
+        <aside class="hero-live-card" aria-label="Live queue snapshot">
+          <div class="hero-live-top">
+            <div class="flex-between">
+              <span class="live-pill"><span class="dot"></span>Live Shop Feed</span>
+              <span class="text-xs" style="opacity:0.85;">FPS-204 • Green Valley</span>
+            </div>
+            <div class="text-xs mt-2" style="opacity:0.82;text-transform:uppercase;letter-spacing:0.05em;">Now Serving Token</div>
+            <div class="flex-between" style="align-items:flex-end;">
+              <div class="hero-serving-num font-mono" id="homeServingToken">RS-104</div>
+              <span class="badge" style="background:rgba(255,255,255,0.2);color:#fff;" id="homeServingCounter">Counter 1</span>
+            </div>
+          </div>
+          <div class="hero-live-body">
+            <div class="text-xs font-semibold text-muted mb-1" style="text-transform:uppercase;letter-spacing:0.04em;">Up Next in Queue</div>
+            <div id="homeUpNextList">
+              <!-- Populated by inline script from RationStore -->
+            </div>
+            <div class="flex gap-sm mt-2">
+              <a href="queue.html" class="btn btn-secondary btn-sm" style="flex:1;">Full Queue Board</a>
+              <a href="register.html" class="btn btn-primary btn-sm" style="flex:1;">Book Your Slot</a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Key Features -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Everything You Need for Hassle-Free Ration</h2>
+            <p class="section-subtitle">Designed for citizens, families, and Fair Price Shop officers alike.</p>
+          </div>
+          <a href="customer-dashboard.html" class="btn btn-outline btn-sm">Open Customer Dashboard</a>
+        </div>
+
+        <div class="grid grid-3">
+          <div class="card card-hover">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="7" y1="9" x2="17" y2="9"/><line x1="7" y1="13" x2="13" y2="13"/></svg>
+            </div>
+            <h3 class="card-title mb-1">Instant Digital Tokens</h3>
+            <p class="text-sm text-muted">Pick your preferred time slot and ration items online to get a unique digital token with a printable counter slip.</p>
+          </div>
+
+          <div class="card card-hover">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
+            </div>
+            <h3 class="card-title mb-1">Live Queue Tracking</h3>
+            <p class="text-sm text-muted">See the currently serving token, your exact queue position, and estimated waiting time from home before stepping out.</p>
+          </div>
+
+          <div class="card card-hover">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+            </div>
+            <h3 class="card-title mb-1">Real-Time Stock Visibility</h3>
+            <p class="text-sm text-muted">Verify availability of rice, wheat, sugar, oil, pulses, and salt with card eligibility and subsidized prices upfront.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="section" style="background:var(--bg);border-top:1px solid var(--border);border-bottom:1px solid var(--border);">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">How RationShaathi Works</h2>
+            <p class="section-subtitle">Four simple steps from registration to ration collection.</p>
+          </div>
+        </div>
+
+        <div class="grid grid-4">
+          <div class="card">
+            <div class="step-badge">1</div>
+            <h3 class="card-title mb-1">Register Your Card</h3>
+            <p class="text-sm text-muted">Sign up using your Ration Card number, card category (AAY/BPL/PHH/APL), and mobile number.</p>
+          </div>
+          <div class="card">
+            <div class="step-badge">2</div>
+            <h3 class="card-title mb-1">Check Live Stock</h3>
+            <p class="text-sm text-muted">Browse available grains, oil, and pulses at your Fair Price Shop before booking a visit.</p>
+          </div>
+          <div class="card">
+            <div class="step-badge">3</div>
+            <h3 class="card-title mb-1">Book Smart Token</h3>
+            <p class="text-sm text-muted">Select your quota items and a convenient time slot to receive your digital token number.</p>
+          </div>
+          <div class="card">
+            <div class="step-badge">4</div>
+            <h3 class="card-title mb-1">Collect On Time</h3>
+            <p class="text-sm text-muted">Arrive just before your turn, show your token slip at the counter, and collect your ration swiftly.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Stock Preview -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Today's Stock Snapshot</h2>
+            <p class="section-subtitle">Live inventory preview from Green Valley Fair Price Shop #204.</p>
+          </div>
+          <a href="stock.html" class="btn btn-secondary btn-sm">View All Products →</a>
+        </div>
+        <div class="grid grid-4" id="homeStockPreview">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Banner -->
+    <section class="section-sm">
+      <div class="container">
+        <div class="card card-green" style="padding:2.2rem;">
+          <div class="flex-between" style="gap:1.5rem;">
+            <div>
+              <span class="live-pill mb-1" style="margin-bottom:0.65rem;">Public Distribution Made Simple</span>
+              <h2 style="font-size:clamp(1.4rem,2.6vw,1.9rem);font-weight:800;letter-spacing:-0.02em;">Ready to book your next ration slot?</h2>
+              <p style="color:rgba(255,255,255,0.86);margin-top:0.35rem;max-width:560px;">Create a citizen account in under a minute, or explore the Fair Price Shop admin console using our hackathon demo login.</p>
+            </div>
+            <div class="flex gap-sm flex-wrap">
+              <a href="register.html" class="btn btn-white btn-lg">Create Citizen Account</a>
+              <a href="admin-login.html" class="btn btn-outline btn-lg" style="background:transparent;color:#fff;border-color:rgba(255,255,255,0.45);">Admin Portal</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand" style="color:#fff;margin-bottom:0.75rem;">
+            <span class="brand-mark">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2L3 7v10l9 5 9-5V7l-9-5z"/><path d="M12 22V12"/><path d="M12 12l9-5"/><path d="M12 12L3 7"/></svg>
+            </span>
+            <span>RationShaathi</span>
+          </div>
+          <p style="font-size:0.86rem;line-height:1.6;">Smart Ration Queue Management System for transparent, fast, and dignified Public Distribution System (PDS) service.</p>
+        </div>
+        <div>
+          <h4>Citizen Portal</h4>
+          <ul class="footer-links">
+            <li><a href="register.html">Register Account</a></li>
+            <li><a href="login.html">Customer Login</a></li>
+            <li><a href="customer-dashboard.html">Customer Dashboard</a></li>
+            <li><a href="token.html">Generate Token</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Live Services</h4>
+          <ul class="footer-links">
+            <li><a href="queue.html">Live Queue Tracking</a></li>
+            <li><a href="stock.html">Stock Availability</a></li>
+            <li><a href="admin-login.html">Admin Login</a></li>
+            <li><a href="admin-dashboard.html">Admin Dashboard</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Fair Price Shop #204</h4>
+          <p style="font-size:0.85rem;">Ward 12, Shanti Nagar Main Road<br/>Mon – Sat: 8 AM – 1 PM, 3 PM – 7 PM<br/>Helpline: +91 98200 11204</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 RationShaathi • Hackathon Frontend Prototype (Sample Data)</span>
+        <span>Built with HTML, CSS &amp; JavaScript</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    (async function () {
+      const { escapeHtml, apiFetch } = window.RationUI;
+      try {
+        const [qRes, sRes] = await Promise.all([
+          apiFetch("/api/queue?shopCode=FPS-204"),
+          apiFetch("/api/inventory?shopCode=FPS-204")
+        ]);
+        const qData = qRes.ok ? await qRes.json() : null;
+        const sData = sRes.ok ? await sRes.json() : null;
+
+        if (qData) {
+          const sum = qData.summary || {};
+          const serving = (qData.serving || [])[0];
+          const waiting = (qData.queue || []).filter(t => ["BOOKED", "CONFIRMED", "WAITING", "RESCHEDULED"].includes(t.status));
+
+          document.getElementById("homeStatCompleted").textContent = sum.completedCount ?? 0;
+          document.getElementById("homeStatWaiting").textContent = sum.waitingCount ?? 0;
+          document.getElementById("homeServingToken").textContent = serving ? serving.tokenNo : "—";
+          document.getElementById("homeServingCounter").textContent = serving ? serving.counter : (qData.settings?.queuePaused ? "Paused" : "Idle");
+
+          const upNext = waiting.slice(0, 4);
+          const listEl = document.getElementById("homeUpNextList");
+          listEl.innerHTML = upNext.length
+            ? upNext.map(t => `
+                <div class="mini-queue-row">
+                  <div>
+                    <span class="font-mono font-bold text-green">${escapeHtml(t.tokenNo)}</span>
+                    <span class="text-muted" style="margin-left:0.5rem;">${escapeHtml(t.maskedName)}</span>
+                  </div>
+                  <span class="badge badge-amber">~${t.estWaitMinutes || 6} min</span>
+                </div>
+              `).join("")
+            : '<div class="text-sm text-muted" style="padding:0.75rem 0;">No waiting tokens right now.</div>';
+        }
+
+        if (sData && Array.isArray(sData.items)) {
+          const items = sData.items;
+          const inStockCount = items.filter(i => i.available > 0).length;
+          document.getElementById("homeStatItems").textContent = `${inStockCount}/${items.length}`;
+
+          const stockEl = document.getElementById("homeStockPreview");
+          stockEl.innerHTML = items.slice(0, 4).map(item => {
+            const pct = item.capacity > 0 ? Math.min(100, Math.round((item.available / item.capacity) * 100)) : 0;
+            const badge = item.statusKey === "out" ? "badge-red" : item.statusKey === "low" ? "badge-amber" : "badge-green";
+            return `
+              <div class="stock-card">
+                <div class="flex-between">
+                  <span style="font-size:1.45rem;" aria-hidden="true">${escapeHtml(item.icon)}</span>
+                  <span class="badge ${badge}">${escapeHtml(item.statusLabel)}</span>
+                </div>
+                <div>
+                  <div class="font-bold" style="color:var(--green-950);">${escapeHtml(item.name)}</div>
+                  <div class="text-xs text-muted">₹${Number(item.pricePerUnit).toFixed(2)}/${escapeHtml(item.unit)} • Quota ${item.quotaPerFamily}${escapeHtml(item.unit)}</div>
+                </div>
+                <div class="stock-qty-row">
+                  <span class="stock-qty">${item.available} <span class="text-sm text-muted">${escapeHtml(item.unit)}</span></span>
+                  <span class="text-xs text-muted">${pct}% left</span>
+                </div>
+                <div class="progress">
+                  <div class="progress-fill ${item.statusKey === "low" ? "low" : item.statusKey === "out" ? "out" : ""}" style="width:${pct}%"></div>
+                </div>
+              </div>
+            `;
+          }).join("");
+        }
+      } catch (err) {
+        // Keep page clean if server temporarily unreachable
+      }
+    })();
+  </script>
+</body>
+</html>

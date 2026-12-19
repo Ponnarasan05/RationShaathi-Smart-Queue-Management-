@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Customer Dashboard – RationShaathi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+</head>
+<body class="has-sidebar">
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2L3 7v10l9 5 9-5V7l-9-5z"/><path d="M12 22V12"/><path d="M12 12l9-5"/><path d="M12 12L3 7"/></svg>
+        </span>
+        <span>RationShaathi<span class="brand-sub">SMART PDS QUEUE</span></span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="index.html" class="nav-link"><svg class="nav-link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5.5v-6.5h-5V21H4a1 1 0 0 1-1-1z"/></svg>Home</a>
+        <a href="queue.html" class="nav-link"><svg class="nav-link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>Live Queue</a>
+        <a href="stock.html" class="nav-link"><svg class="nav-link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>Stock</a>
+        <a href="token.html" class="nav-link"><svg class="nav-link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><line x1="7" y1="10" x2="17" y2="10"/><line x1="7" y1="14" x2="12" y2="14"/></svg>Get Token</a>
+        <a href="customer-dashboard.html" class="nav-link"><svg class="nav-link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>Dashboard</a>
+        <a href="admin-login.html" class="nav-link"><svg class="nav-link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Admin</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="login.html" class="btn btn-outline btn-sm">Login</a>
+        <a href="register.html" class="btn btn-primary btn-sm">Register</a>
+      </div>
+      <button type="button" class="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="nav-mobile">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="queue.html" class="nav-link">Live Queue</a>
+      <a href="stock.html" class="nav-link">Ration Stock</a>
+      <a href="token.html" class="nav-link">Generate Token</a>
+      <a href="customer-dashboard.html" class="nav-link">Customer Dashboard</a>
+      <a href="admin-login.html" class="nav-link">Admin Portal</a>
+      <div class="nav-mobile-actions">
+        <a href="login.html" class="btn btn-outline btn-sm" style="flex:1;">Login</a>
+        <a href="register.html" class="btn btn-primary btn-sm" style="flex:1;">Register</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="page-banner">
+    <div class="container page-banner-inner">
+      <div>
+        <div class="breadcrumb"><a href="index.html">Home</a> <span>/</span> <span>Customer Dashboard</span></div>
+        <h1>Welcome, <span id="custWelcomeName">Aarav Sharma</span></h1>
+        <p>
+          Card: <strong class="font-mono" id="custCardNo">MH-204-8821</strong>
+          • Category: <strong id="custCardType">BPL</strong>
+          • <span id="custMembers">4 Members</span>
+          • <span id="custShop">FPS-204 • Green Valley</span>
+        </p>
+      </div>
+      <div class="flex gap-sm flex-wrap">
+        <a href="token.html" class="btn btn-white btn-sm">+ Generate Token</a>
+        <a href="queue.html" class="btn btn-outline btn-sm">Live Queue</a>
+      </div>
+    </div>
+  </section>
+
+  <main class="section-sm">
+    <div class="container">
+      <div class="alert alert-amber hidden mb-3" id="custPausedNotice">
+        <strong>Queue Paused:</strong> Ration distribution at your Fair Price Shop is temporarily paused. Please watch live updates and notifications below.
+      </div>
+      <div class="alert alert-green hidden mb-3" id="demoCustomerNotice"></div>
+
+      <!-- KPI Cards: My Token, Queue Position, Est. Waiting Time, Generate Token -->
+      <div class="grid grid-4 mb-3">
+        <div class="stat-card">
+          <div class="stat-top">
+            <span class="stat-label">My Token</span>
+            <span class="stat-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><line x1="7" y1="10" x2="17" y2="10"/><line x1="7" y1="14" x2="12" y2="14"/></svg>
+            </span>
+          </div>
+          <div class="stat-value font-mono" id="kpiMyToken">—</div>
+          <div class="stat-foot" id="kpiMyTokenSub">Loading slot info...</div>
+        </div>
+
+        <div class="stat-card amber">
+          <div class="stat-top">
+            <span class="stat-label">Queue Position</span>
+            <span class="stat-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </span>
+          </div>
+          <div class="stat-value" id="kpiQueuePos">—</div>
+          <div class="stat-foot" id="kpiQueuePosSub">Live position in line</div>
+        </div>
+
+        <div class="stat-card blue">
+          <div class="stat-top">
+            <span class="stat-label">Est. Waiting Time</span>
+            <span class="stat-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
+            </span>
+          </div>
+          <div class="stat-value" id="kpiWaitTime">—</div>
+          <div class="stat-foot" id="kpiWaitTimeSub">Calculated from active counters</div>
+        </div>
+
+        <div class="stat-card" style="background:var(--green-50);border-color:var(--green-200);">
+          <div class="stat-top">
+            <span class="stat-label" style="color:var(--green-900);">Generate Token</span>
+            <span class="stat-icon" style="background:var(--green-700);color:#fff;border-color:var(--green-700);" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </span>
+          </div>
+          <div class="text-sm text-muted">Book a slot and select your ration items in seconds.</div>
+          <a href="token.html" class="btn btn-primary btn-sm mt-1">Book Smart Token →</a>
+        </div>
+      </div>
+
+      <!-- Active Token Spotlight + Quick Actions -->
+      <div class="dashboard-highlight mb-3">
+        <div class="card card-green">
+          <div class="flex-between mb-1">
+            <span class="live-pill"><span class="dot"></span>My Active Token Status</span>
+            <span id="heroTokenBadge"></span>
+          </div>
+          <div class="token-big-code mt-1" id="heroTokenCode">RS-107</div>
+          <p class="mt-1" style="color:rgba(255,255,255,0.88);font-size:0.93rem;" id="heroTokenMeta">Counter 1 • Slot: 10:30 AM – 12:00 PM</p>
+          <div class="flex-between mt-3" style="padding-top:1rem;border-top:1px solid rgba(255,255,255,0.2);">
+            <div class="text-sm">
+              Now Serving at Shop: <strong class="font-mono" id="bannerNowServing">RS-104</strong>
+            </div>
+            <div class="flex gap-sm flex-wrap" id="heroTokenCta"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Quick Actions</h2>
+          </div>
+          <div class="quick-actions-grid">
+            <a href="token.html" class="quick-action-tile">
+              <span>🎫 Generate Token</span>
+              <span class="sub">Pick slot &amp; ration items</span>
+            </a>
+            <a href="queue.html" class="quick-action-tile">
+              <span>⏱️ Live Queue</span>
+              <span class="sub">Watch counter progress</span>
+            </a>
+            <a href="stock.html" class="quick-action-tile">
+              <span>📦 Ration Stock</span>
+              <span class="sub">Check item availability</span>
+            </a>
+            <a href="register.html" class="quick-action-tile">
+              <span>🪪 Switch / Register</span>
+              <span class="sub">Add another family card</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Available Ration Products -->
+      <section class="mb-3">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Available Ration Products</h2>
+            <p class="section-subtitle" id="availableCountLabel">Live inventory from FPS-204</p>
+          </div>
+          <a href="stock.html" class="btn btn-outline btn-sm">View Full Stock Page →</a>
+        </div>
+        <div class="grid grid-4" id="availableProductsGrid">
+          <!-- Populated by js/customer.js -->
+        </div>
+      </section>
+
+      <!-- In-App Notifications -->
+      <section class="card mb-3">
+        <div class="card-header">
+          <div class="flex" style="align-items:center;gap:0.5rem;">
+            <h2 class="card-title">Notifications &amp; Alerts</h2>
+            <span class="badge badge-amber hidden" id="custUnreadBadge">0 unread</span>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" id="markAllReadBtn">Mark All Read</button>
+        </div>
+        <div class="card-body" id="customerNotificationsList" style="display:flex;flex-direction:column;gap:0.65rem;">
+          <p class="text-sm text-muted">Loading notifications...</p>
+        </div>
+      </section>
+
+      <!-- Recent Token History -->
+      <section class="card">
+        <div class="card-header">
+          <h2 class="card-title">My Token History</h2>
+          <a href="token.html" class="btn btn-secondary btn-sm">+ New Token</a>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Token ID</th>
+                <th>Date &amp; Slot</th>
+                <th>Selected Items</th>
+                <th>Counter</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="customerHistoryBody">
+              <!-- Populated by js/customer.js -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Modal: Customer Reschedule Token -->
+  <div class="modal-backdrop" id="custRescheduleModal" role="dialog" aria-modal="true" aria-labelledby="custReschTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="card-title" id="custReschTitle">Reschedule Your Token</h3>
+        <button type="button" class="btn btn-outline btn-icon btn-sm" data-close-modal="custRescheduleModal" aria-label="Close">✕</button>
+      </div>
+      <form id="custRescheduleForm">
+        <div class="modal-body">
+          <p class="text-sm text-muted mb-2" id="custReschMeta"></p>
+          <div class="form-group mb-2">
+            <label class="form-label" for="custReschDate">Select Date</label>
+            <input type="date" id="custReschDate" class="form-control" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="custReschSlot">Select Available Time Slot</label>
+            <select id="custReschSlot" class="form-control" required></select>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline btn-sm" data-close-modal="custRescheduleModal">Cancel</button>
+          <button type="submit" class="btn btn-primary btn-sm">Confirm Reschedule</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top:none;">
+        <span>© 2026 RationShaathi – Smart Ration Queue Management System</span>
+        <span>Customer Portal • Secured by PostgreSQL Sessions</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/customer.js"></script>
+</body>
+</html>
