@@ -1,9 +1,10 @@
+import "dotenv/config";
 import crypto from "node:crypto";
 import express from "express";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { and, asc, desc, eq, ilike, inArray, or, sql } from "drizzle-orm";
-import { db } from "./src/db/index.ts";
+import { db, isMockDb, pool } from "./src/db/index.ts";
 import {
   admins,
   adminSessions,
@@ -150,13 +151,42 @@ function parseCookies(cookieHeader) {
   return result;
 }
 
+const IS_PRODUCTION = (process.env.NODE_ENV || "").trim().toLowerCase() === "production";
+
+function resolveCookieSameSite() {
+  const raw = (process.env.COOKIE_SAMESITE || "").trim().toLowerCase();
+  if (raw === "lax") return "Lax";
+  if (raw === "strict") return "Strict";
+  if (raw === "none") return "None";
+  // Production defaults to Lax for same-site HTTPS deployments (Render).
+  // Non-production defaults to None so AI Studio iframe previews preserve login cookies.
+  return IS_PRODUCTION ? "Lax" : "None";
+}
+
+function resolveCookieSecure(sameSite) {
+  if (sameSite === "None") return true;
+  const raw = (process.env.COOKIE_SECURE || "").trim().toLowerCase();
+  if (raw === "false" || raw === "0") return false;
+  if (raw === "true" || raw === "1") return true;
+  return IS_PRODUCTION;
+}
+
+function buildCookieAttributes(maxAgeSeconds) {
+  const sameSite = resolveCookieSameSite();
+  const secure = resolveCookieSecure(sameSite);
+  const parts = [`Path=/`, `Max-Age=${maxAgeSeconds}`, `HttpOnly`, `SameSite=${sameSite}`];
+  if (secure) parts.push("Secure");
+  if (sameSite === "None") parts.push("Partitioned");
+  return parts.join("; ");
+}
+
 function setNamedCookie(res, name, rawToken, maxAgeSeconds) {
-  const cookie = `${name}=${encodeURIComponent(rawToken)}; Path=/; Max-Age=${maxAgeSeconds}; HttpOnly; Secure; SameSite=None; Partitioned`;
+  const cookie = `${name}=${encodeURIComponent(rawToken)}; ${buildCookieAttributes(maxAgeSeconds)}`;
   res.append("Set-Cookie", cookie);
 }
 
 function clearNamedCookie(res, name) {
-  const cookie = `${name}=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=None; Partitioned`;
+  const cookie = `${name}=; ${buildCookieAttributes(0)}`;
   res.append("Set-Cookie", cookie);
 }
 
@@ -394,11 +424,26 @@ function getSafeDate(input) {
 }
 
 // ── Health Check ─────────────────────────────────────────────────────────
-app.get("/api/health", (_req, res) => {
-  res.json({
-    status: "success",
-    message: "RationShaathi backend is running"
-  });
+app.get("/api/health", async (_req, res) => {
+  try {
+    if (pool) {
+      await pool.query("SELECT 1");
+    } else {
+      await db.execute(sql`SELECT 1`);
+    }
+    return res.status(200).json({
+      status: "ok",
+      message: "RationShaathi backend is running",
+      database: isMockDb ? "mock" : "connected",
+      uptime: Math.round(process.uptime())
+    });
+  } catch (error) {
+    console.error("Health check database probe failed:", error?.message || "unknown error");
+    return res.status(503).json({
+      status: "error",
+      database: "unavailable"
+    });
+  }
 });
 
 // ── Customer Authentication & Sessions ───────────────────────────────────
@@ -3134,7 +3179,36 @@ async function bootstrapEnvAdminFromEnv() {
   }
 }
 
-app.listen(PORT, HOST, () => {
+const server = app.listen(PORT, HOST, () => {
   console.log(`RationShaathi running at http://${HOST}:${PORT}`);
   bootstrapEnvAdminFromEnv();
 });
+
+let isShuttingDown = false;
+async function gracefulShutdown(signal) {
+  if (isShuttingDown) return;
+  isShuttingDown = true;
+  console.log(`${signal} received — shutting down gracefully...`);
+
+  const forceTimer = setTimeout(() => {
+    console.error("Forced shutdown after timeout.");
+    process.exit(1);
+  }, 10000);
+  forceTimer.unref?.();
+
+  server.close(async () => {
+    try {
+      if (pool) {
+        await pool.end();
+      }
+    } catch (error) {
+      console.error("Error closing PostgreSQL pool:", error?.message || "unknown error");
+    } finally {
+      clearTimeout(forceTimer);
+      process.exit(0);
+    }
+  });
+}
+
+process.on("SIGTERM", () => gracefulShutdown("SIGTERM"));
+process.on("SIGINT", () => gracefulShutdown("SIGINT"));

@@ -145,12 +145,12 @@ export const tokens = pgTable(
     uniqueIndex('tokens_active_customer_date_idx')
       .on(table.customerId, table.bookingDate)
       .where(sql`${table.customerId} IS NOT NULL AND ${table.status} IN ('BOOKED','CONFIRMED','WAITING','SERVING','RESCHEDULED')`),
-    // Enforces 1 non-cancelled token per customer per shop per booking_date (existing cycle key).
-    // Preserves legacy pre-existing rows (id <= 17) without deleting customer history;
-    // backend advisory lock also blocks duplicates referencing legacy rows.
+    // Enforces 1 non-cancelled token per customer per shop per booking_date across all rows.
+    // CANCELLED tokens may be replaced; CONFIRMED, BOOKED, WAITING, SERVING, RESCHEDULED,
+    // MISSED and COMPLETED tokens block duplicate bookings.
     uniqueIndex('tokens_customer_shop_date_unique_idx')
       .on(table.customerId, table.shopCode, table.bookingDate)
-      .where(sql`${table.customerId} IS NOT NULL AND ${table.status} <> 'CANCELLED' AND ${table.id} > 17`),
+      .where(sql`${table.customerId} IS NOT NULL AND ${table.status} <> 'CANCELLED'`),
   ]
 );
 
