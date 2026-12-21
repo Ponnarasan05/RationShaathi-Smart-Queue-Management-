@@ -175,7 +175,7 @@ To use technology to solve a real-world social problem by making ration distribu
 
 ## 👨‍💻 Developed By
 
-**RationShaathi Project Team**
+Ponnarasan A
 
 Developed as a technology-based solution for improving the public distribution system.
 
